@@ -1,0 +1,26 @@
+# Compilação e ferramentas locais
+[Bb]in/
+[Oo]bj/
+TestResults/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Bancos locais e arquivos auxiliares do SQLite
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Configuração local, credenciais e certificados
+.env
+.env.*
+appsettings.Local.json
+secrets.json
+*.pfx
+*.p12
+*.key
