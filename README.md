@@ -33,8 +33,30 @@ A Clean Architecture entra aos poucos, conforme cada camada ganha uma responsabi
 - **Infraestrutura** grava e recupera as notas no SQLite.
 - **Interface web** recebe o pedido do navegador e exibe o painel com os cartões nas colunas.
 
-Os testes automatizados serão escritos com MSTest. O histórico Git terá commits pequenos e descritivos em português. Com os primeiros arquivos de código, o `.editorconfig` vai padronizar a formatação e o GitHub Actions vai compilar a solução e rodar os testes. Quando houver publicação no GitHub, o repositório será privado.
+Os testes automatizados usam MSTest. O histórico Git usa commits pequenos e descritivos em português. O `.editorconfig` padroniza a formatação, e o GitHub Actions compila a solução e roda os testes.
 
-## Primeiro passo de implementação
+## O que já funciona
 
-Construir o fluxo de nota privada. Ana e Bruno criam contas. Ana cadastra uma nota privada e a vê na coluna **A fazer**. Bruno entra na conta dele e o servidor impede que ele leia a nota, mesmo com o endereço direto. Esse será o primeiro cenário de teste para a regra de visibilidade. Com esse fluxo funcionando, a próxima entrega será exibir uma nota de equipe para as duas contas.
+Cadastro com nome, e-mail e senha, entrada e saída da conta, criação de notas privadas e consulta de cartões na coluna **A fazer**. Nesta etapa local, o cadastro libera o acesso assim que a conta é criada. A próxima entrega será exibir uma nota de equipe para duas contas.
+
+## Como rodar no Windows
+
+Na pasta do projeto, com o SDK do .NET 10 instalado:
+
+```powershell
+dotnet run --project src/Notas.Web
+```
+
+Abra [o painel local](http://localhost:5180), crie uma conta de teste e salve uma nota privada. O SQLite cria o arquivo `src/Notas.Web/notas.db` na primeira execução. O arquivo e os dados das contas ficam no computador que roda a aplicação. A migração inicial prepara o banco automaticamente.
+
+Para conferir a privacidade junto com o cadastro:
+
+1. No primeiro perfil do navegador, crie uma conta de teste como Ana e salve uma nota privada.
+2. Copie o endereço da nota. Em outro perfil, cadastre Bruno e abra o painel. A nota de Ana fica fora da lista.
+3. Cole o endereço copiado com a sessão de Bruno. A página retorna **404**, pois a busca usa o código da nota junto com o código da conta conectada.
+
+Para repetir a verificação automatizada:
+
+```powershell
+dotnet test Notas.slnx
+```
