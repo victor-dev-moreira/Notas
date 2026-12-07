@@ -1,0 +1,15 @@
+@page "{id:guid}"
+@model Notas.DetalhesModel
+@{
+    ViewData["Title"] = "Nota privada";
+}
+
+<a asp-page="Index">Voltar às minhas notas</a>
+<article class="detalhes">
+    <span class="visibilidade">Privada</span>
+    <h1>@Model.Item.Titulo</h1>
+    @if (Model.Item.Descricao is not null)
+    {
+        <p class="descricao">@Model.Item.Descricao</p>
+    }
+</article>

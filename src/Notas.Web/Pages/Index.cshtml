@@ -1,0 +1,17 @@
+@page
+@{
+    ViewData["Title"] = "Início";
+}
+
+<section class="intro">
+    <h1>Suas notas em um só lugar</h1>
+    <p>Organize suas tarefas e consulte suas notas privadas no painel.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="botao" asp-page="/Notas/Index">Abrir minhas notas</a>
+    }
+    else
+    {
+        <a class="botao" asp-page="/Conta/Cadastro">Criar minha conta</a>
+    }
+</section>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Notas.Dominio/Notas.Dominio.csproj" />
+  </ItemGroup>
+</Project>

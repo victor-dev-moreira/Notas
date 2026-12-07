@@ -1,0 +1,22 @@
+@page
+@model Notas.CriarModel
+@{
+    ViewData["Title"] = "Nova nota privada";
+}
+
+<a asp-page="Index">Voltar às minhas notas</a>
+<section class="formulario">
+    <h1>Nova nota privada</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        <label asp-for="Input.Titulo"></label>
+        <input asp-for="Input.Titulo" />
+        <span asp-validation-for="Input.Titulo"></span>
+
+        <label asp-for="Input.Descricao"></label>
+        <textarea asp-for="Input.Descricao" rows="5"></textarea>
+        <span asp-validation-for="Input.Descricao"></span>
+
+        <button class="botao" type="submit">Salvar nota</button>
+    </form>
+</section>

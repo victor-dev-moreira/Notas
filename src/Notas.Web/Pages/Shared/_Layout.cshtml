@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Notas</title>
+    <link rel="stylesheet" href="~/css/notas.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="barra">
+        <nav class="largura" aria-label="Navegação principal">
+            <a class="marca" asp-page="/Index">Notas</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Notas/Index">Minhas notas</a>
+                <form method="post" asp-page="/Conta/Sair">
+                    <button class="link" type="submit">Sair</button>
+                </form>
+            }
+            else
+            {
+                <a asp-page="/Conta/Entrar">Entrar</a>
+                <a asp-page="/Conta/Cadastro">Criar conta</a>
+            }
+        </nav>
+    </header>
+    <main class="largura">
+        @RenderBody()
+    </main>
+</body>
+</html>

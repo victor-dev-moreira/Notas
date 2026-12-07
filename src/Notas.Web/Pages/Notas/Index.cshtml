@@ -1,0 +1,30 @@
+@page
+@model Notas.IndexModel
+@{
+    ViewData["Title"] = "Minhas notas";
+}
+
+<div class="cabecalho">
+    <h1>Minhas notas</h1>
+    <a class="botao" asp-page="Criar">Nova nota privada</a>
+</div>
+
+<section class="coluna" aria-labelledby="a-fazer">
+    <h2 id="a-fazer">A fazer</h2>
+    @if (Model.Itens.Count == 0)
+    {
+        <p>Suas notas privadas vão aparecer aqui.</p>
+    }
+    else
+    {
+        <ul class="cartoes">
+            @foreach (var nota in Model.Itens)
+            {
+                <li class="cartao">
+                    <span class="visibilidade">Privada</span>
+                    <a asp-page="Detalhes" asp-route-id="@nota.Id">@nota.Titulo</a>
+                </li>
+            }
+        </ul>
+    }
+</section>
